@@ -3,379 +3,422 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samyak Chakraborty | Author & Social Innovator</title>
+    <title>Samyak Chakraborty | Official Author Website</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --gold: #b89166;
             --gold-dark: #8e6d45;
-            --dark: #121212;
-            --cream: #f9f7f2;
-            --deep-contact: #064e3b; /* Deep Emerald Green */
+            --cream: #faf9f6;
         }
+        
         body {
             font-family: 'Montserrat', sans-serif;
             background-color: var(--cream);
-            color: var(--dark);
+            color: #1a1a1a;
             scroll-behavior: smooth;
+            overflow-x: hidden;
         }
-        .serif { font-family: 'Lora', serif; }
-        .heading { font-family: 'Cinzel', serif; }
 
-        /* Modal Logic - Hidden by default */
-        .modal {
+        .serif { font-family: 'Lora', serif; }
+        .heading { font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 0.05em; }
+
+        /* Profile Section */
+        .profile-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .profile-container {
+                width: 320px;
+                height: 320px;
+            }
+        }
+
+        .profile-image-frame {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 6px solid white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+
+        .profile-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-accent-ring {
+            position: absolute;
+            top: -8px; left: -8px; right: -8px; bottom: -8px;
+            border: 2px dashed var(--gold);
+            border-radius: 50%;
+            z-index: 5;
+            animation: spin 60s linear infinite;
+        }
+
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        /* Modals */
+        .modal-overlay {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(18, 18, 18, 0.95);
-            z-index: 1000;
-            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            backdrop-filter: blur(8px);
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 15px;
         }
 
-        /* Animated Circular Profile Image - UPSIZED */
-        .profile-container {
-            position: relative;
-            width: 380px; 
-            height: 380px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .profile-circle {
-            width: 340px; 
-            height: 340px; 
-            border-radius: 50%;
-            overflow: hidden;
-            z-index: 2;
-            border: 4px solid white;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .profile-circle img {
-            width: 110%; 
-            height: 110%;
-            object-fit: cover;
-            /* Adjusted position to move subject higher */
-            object-position: center 40%; 
-            /* Negative translateY pulls the image upward */
-            transform: translateY(-15px); 
-        }
-
-        /* Animated Orbit Frame */
-        .profile-orbit {
-            position: absolute;
-            width: 370px; 
-            height: 370px;
-            border-radius: 50%;
-            border: 2px dashed var(--gold);
-            animation: rotateOrbit 25s linear infinite;
-            z-index: 1;
-        }
-
-        .profile-glow {
-            position: absolute;
-            width: 350px;
-            height: 350px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(184, 145, 102, 0.25) 0%, transparent 75%);
-            z-index: 0;
-        }
-
-        @keyframes rotateOrbit {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        /* Subtle Hover Effect */
-        .profile-container:hover .profile-circle {
-            transform: scale(1.02);
-        }
-
-        /* Book Card Style */
-        .book-card {
+        .modal-container {
             background: white;
-            transition: all 0.4s ease;
-            border: 1px solid rgba(184, 145, 102, 0.1);
-        }
-        .book-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 650px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border-top: 4px solid var(--gold);
+            border-radius: 8px;
         }
 
-        /* Highlighted Pothi Button */
-        .btn-pothi {
-            background: linear-gradient(135deg, #b89166 0%, #8e6d45 100%);
-            color: white;
-            padding: 1rem;
+        /* Inputs */
+        .input-premium {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            margin-top: 4px;
             border-radius: 4px;
+        }
+
+        .input-premium:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(184, 145, 102, 0.2);
+        }
+
+        .label-premium {
+            font-size: 10px;
             font-weight: 700;
-            letter-spacing: 2px;
-            text-align: center;
-            display: block;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(184, 145, 102, 0.3);
-        }
-        .btn-pothi:hover {
-            filter: brightness(1.1);
-            transform: scale(1.02);
-            box-shadow: 0 6px 20px rgba(184, 145, 102, 0.4);
+            text-transform: uppercase;
+            color: #666;
+            letter-spacing: 0.5px;
         }
 
-        /* Premium Buttons */
-        .btn-contact-author {
-            background-color: var(--deep-contact);
-            color: white;
-            transition: all 0.3s ease;
-        }
-        .btn-contact-author:hover {
-            background-color: #022c22;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(6, 78, 59, 0.3);
-        }
-
-        .btn-direct-author {
-            background-color: var(--gold);
-            color: white;
-            transition: all 0.3s ease;
-            border: 1px solid var(--gold-dark);
-        }
-        .btn-direct-author:hover {
-            background-color: var(--gold-dark);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(184, 145, 102, 0.3);
-        }
-
-        .floating-cta {
+        /* Floating Button */
+        .floating-claim {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 100;
-            background: var(--dark);
-            color: white;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #000;
+            color: #fff;
             padding: 12px 24px;
             border-radius: 50px;
-            font-weight: 700;
-            font-size: 12px;
+            border: 1px solid var(--gold);
+            font-weight: 800;
+            font-size: 11px;
             letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            gap: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .floating-claim {
+                padding: 10px 20px;
+                font-size: 10px;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+
+        .floating-claim:hover {
+            transform: translateY(-3px);
+            background: var(--gold);
+        }
+
+        .btn-black {
+            background: #000;
+            color: #fff;
+            padding: 14px 24px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            transition: 0.3s;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        @media (min-width: 768px) {
+            .btn-black {
+                width: auto;
+            }
+        }
+
+        .btn-black:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Book Images - Bigger Size */
+        .book-image {
+            width: 200px; /* Bigger default mobile width */
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        @media (min-width: 640px) {
+            .book-image {
+                width: 240px; /* Larger tablet/desktop width */
+            }
+        }
+
+        .book-image:hover {
+            transform: scale(1.03);
+        }
+
+        .price-text {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--gold-dark);
+        }
+        
+        .shipping-tag {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: 500;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
         }
     </style>
 </head>
 <body>
 
-    <!-- Navigation -->
-    <nav class="sticky top-0 bg-white/80 backdrop-blur-md z-50 border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <span class="heading text-xl font-bold tracking-widest">SAMYAK CHAKRABORTY</span>
-            <div class="hidden md:flex gap-8 text-[11px] font-bold uppercase tracking-widest">
-                <a href="#about" class="hover:text-gold transition">The Author</a>
-                <a href="#books" class="hover:text-gold transition">Publications</a>
-                <a href="#contact" class="hover:text-gold transition">Contact</a>
-            </div>
-            <button onclick="openModal('directBuy')" class="bg-dark text-white px-5 py-2 text-[10px] font-bold uppercase tracking-widest hover:bg-gold transition">Order Directly</button>
+    <!-- Header -->
+    <nav class="bg-white border-b sticky top-0 z-[1500] px-4 md:px-6 py-4 shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="heading text-lg md:text-xl tracking-tighter">SAMYAK CHAKRABORTY</a>
+            <button onclick="openModal('signedModal')" class="bg-black text-white px-4 py-2 text-[9px] md:text-[10px] font-bold uppercase tracking-widest hover:bg-gold transition-all rounded">Signed Copy</button>
         </div>
     </nav>
 
     <!-- Author Section -->
-    <section id="about" class="py-20 md:py-32 max-w-7xl mx-auto px-6">
-        <div class="flex flex-col md:flex-row items-center gap-16">
-            <div class="md:w-1/3 flex justify-center">
+    <section id="about" class="py-12 md:py-16 max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:grid md:grid-cols-12 gap-10 md:gap-12 items-center">
+            <div class="md:col-span-5 w-full">
                 <div class="profile-container">
-                    <div class="profile-glow"></div>
-                    <div class="profile-orbit"></div>
-                    <div class="profile-circle">
+                    <div class="profile-accent-ring"></div>
+                    <div class="profile-image-frame">
                         <img src="https://i.postimg.cc/y8FVg0D2/Gemini-Generated-Image-rgck5crgck5crgck.png" alt="Samyak Chakraborty">
                     </div>
                 </div>
             </div>
-            <div class="md:w-2/3">
-                <h4 class="text-gold font-bold tracking-[0.3em] uppercase text-xs mb-4">Official Author Profile</h4>
-                <h1 class="heading text-4xl md:text-5xl mb-8 leading-tight">Samyak Chakraborty</h1>
-                <p class="serif text-lg md:text-xl text-gray-600 leading-relaxed mb-8 italic">
+            <div class="md:col-span-7 text-center md:text-left">
+                <h1 class="heading text-3xl md:text-5xl mb-4 md:mb-6 leading-tight">About <span class="text-gold">the Author</span></h1>
+                <div class="serif text-base md:text-lg text-gray-700 leading-relaxed mb-8">
                     Samyak Chakraborty is a student, writer, and social innovator from West Bengal, India. Passionate about spirituality, social work, and technology, he works on initiatives such as women’s safety solutions and the FLEXIGIGS platform. A sarod enthusiast and a keen thinker, he writes to awaken awareness and guide people through life’s difficult phases. This book reflects his personal journey beyond Maya and his mission to help others grow, heal, and move forward.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <button onclick="openWhatsAppContact()" class="btn-contact-author px-8 py-4 text-xs font-bold uppercase tracking-widest flex items-center gap-2">
-                        <i class="fab fa-whatsapp text-lg"></i> Contact Author
-                    </button>
-                    <button onclick="openModal('directBuy')" class="btn-direct-author px-8 py-4 text-xs font-bold uppercase tracking-widest">
-                        Order Directly from Author
-                    </button>
+                </div>
+                <div class="flex flex-col gap-4 items-center md:items-start">
+                    <button onclick="openModal('signedModal')" class="btn-black">✍️ Buy Directly Through Author</button>
+                    <a href="https://wa.me/918250137257?text=Hello%20Samyak,%20I%20would%20like%20to%20connect%20with%20you." class="btn-black border border-black bg-transparent !text-black hover:!text-white flex items-center justify-center gap-2">
+                        📱 Contact the Author
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Publications Section -->
-    <section id="books" class="py-24 bg-white px-6 border-y border-gray-100">
+    <!-- Books Section -->
+    <section id="books" class="py-16 md:py-20 bg-white px-6">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="heading text-3xl md:text-4xl mb-4">Literary Works</h2>
-                <div class="w-20 h-1 bg-gold mx-auto"></div>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-                
-                <!-- Book 1: Maya -->
-                <div class="book-card p-8 md:p-12">
-                    <div class="bg-gray-50 p-6 mb-8 rounded flex justify-center">
-                        <img src="https://i.postimg.cc/Zn8SBSR7/IMG-20260204-120024.jpg" alt="Maya" class="w-56 h-auto shadow-2xl">
-                    </div>
-                    <h3 class="heading text-2xl mb-2 text-center">Māyā – The Infinite Illusion</h3>
-                    <p class="text-center text-gold font-bold mb-6">₹185</p>
-                    
-                    <div class="text-[11px] uppercase tracking-widest text-gray-400 border-t border-b py-4 mb-8 grid grid-cols-2 gap-4">
-                        <span>Pages: 132</span>
-                        <span>Dimensions: 6"x9"</span>
-                        <span>Binding: Paperback</span>
-                        <span class="text-green-600">Status: In Stock</span>
-                    </div>
-
-                    <div class="space-y-4">
-                        <a href="https://store.pothi.com/book/samyak-chakraborty-m%C4%81y%C4%81-infinite-illusion/" target="_blank" class="btn-pothi">
-                            BUY NOW FROM POTHI
-                        </a>
-                        <button onclick="openModal('directBuy')" class="w-full text-[10px] font-bold tracking-widest text-gold hover:text-gold-dark uppercase border border-gold/30 py-3 rounded">
-                            Order Directly from Author
-                        </button>
-                        <button onclick="toggleInfo('maya-info')" class="w-full text-[10px] font-bold tracking-widest text-gray-400 hover:text-dark uppercase">
-                            View Book Summary
-                        </button>
-                    </div>
-
-                    <div id="maya-info" class="hidden mt-6 text-sm text-gray-500 leading-relaxed serif border-t pt-6">
-                        Māyā – The Infinite Illusion is a reflective book that explores how illusion and emotional attachment shape human pain, love, fear, and desire. Written in a gentle and friendly tone, it helps readers understand what they are facing, why they feel trapped, and how awareness can lead them toward inner clarity and healing.
+            <h2 class="heading text-2xl md:text-3xl text-center mb-12">Literary Works</h2>
+            
+            <div class="flex flex-col gap-12">
+                <!-- Book 1 -->
+                <div class="bg-stone-50 p-6 md:p-10 border border-gray-100 flex flex-col md:flex-row gap-8 md:gap-12 items-center rounded-lg shadow-sm">
+                    <img src="https://i.postimg.cc/Zn8SBSR7/IMG-20260204-120024.jpg" alt="Maya Book" class="book-image">
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="heading text-xl md:text-2xl mb-2">MAYA THE INFINITE ILLUSION</h3>
+                        <div class="mb-4">
+                            <span class="price-text">₹185</span>
+                            <span class="shipping-tag"> + Shipping Price</span>
+                        </div>
+                        <div class="text-[10px] md:text-xs uppercase font-bold text-gray-500 space-y-1 mb-6 tracking-wide">
+                            <p>Pages: 132 | Dimensions: 6"x9"</p>
+                            <p>Paperback (Perfect Binding)</p>
+                            <p class="text-green-600 font-extrabold">In Stock (Print on Demand)</p>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <a href="https://store.pothi.com/book/samyak-chakraborty-m%C4%81y%C4%81-infinite-illusion/" target="_blank" class="btn-black">Buy now from Pothi</a>
+                            <button onclick="openModal('mayaInfo')" class="text-xs font-bold underline hover:text-gold transition">See More Details</button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Book 2: Asuras -->
-                <div class="book-card p-8 md:p-12">
-                    <div class="bg-gray-50 p-6 mb-8 rounded flex justify-center">
-                        <img src="https://i.postimg.cc/mhfvB6yD/IMG-20260204-095512.jpg" alt="Asuras" class="w-56 h-auto shadow-2xl">
-                    </div>
-                    <h3 class="heading text-2xl mb-2 text-center">The Last Age of Asuras</h3>
-                    <p class="text-center text-gray-400 font-bold mb-6 tracking-widest">MYTHOLOGY</p>
-                    
-                    <div class="text-[11px] uppercase tracking-widest text-gray-400 border-t border-b py-4 mb-8 grid grid-cols-2 gap-4">
-                        <span>Pages: 103</span>
-                        <span>Dimensions: 6"x9"</span>
-                        <span>Interior: B&W</span>
-                        <span class="text-green-600">Status: In Stock</span>
-                    </div>
-
-                    <div class="space-y-4">
-                        <a href="https://store.pothi.com/book/samyak-chakraborty-last-age-asuras/" target="_blank" class="btn-pothi">
-                            BUY NOW FROM POTHI
-                        </a>
-                        <button onclick="openModal('directBuy')" class="w-full text-[10px] font-bold tracking-widest text-gold hover:text-gold-dark uppercase border border-gold/30 py-3 rounded">
-                            Order Directly from Author
-                        </button>
-                        <button onclick="toggleInfo('asura-info')" class="w-full text-[10px] font-bold tracking-widest text-gray-400 hover:text-dark uppercase">
-                            View Book Summary
-                        </button>
-                    </div>
-
-                    <div id="asura-info" class="hidden mt-6 text-sm text-gray-500 leading-relaxed serif border-t pt-6">
-                        The Last Age of Asuras is not just mythology—it is a mirror to our times. Blending scriptural wisdom, Purāṇic references, and deep emotional reflection, it uncovers the presence of Kali Purush in our daily lives while reminding us of the eternal promise of Dharma: whenever darkness rises, light will surely return.
+                <!-- Book 2 -->
+                <div class="bg-stone-50 p-6 md:p-10 border border-gray-100 flex flex-col md:flex-row gap-8 md:gap-12 items-center rounded-lg shadow-sm">
+                    <img src="https://i.postimg.cc/mhfvB6yD/IMG-20260204-095512.jpg" alt="Asuras Book" class="book-image">
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="heading text-xl md:text-2xl mb-2">THE LAST AGE OF ASURAS</h3>
+                        <div class="mb-4">
+                            <span class="price-text">₹161</span>
+                            <span class="shipping-tag"> + Shipping Price</span>
+                        </div>
+                        <div class="text-[10px] md:text-xs uppercase font-bold text-gray-500 space-y-1 mb-6 tracking-wide">
+                            <p>Pages: 103 | Dimensions: 6"x9"</p>
+                            <p>Paperback (Perfect Binding)</p>
+                            <p class="text-green-600 font-extrabold">In Stock (Print on Demand)</p>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <a href="https://store.pothi.com/book/samyak-chakraborty-last-age-asuras/" target="_blank" class="btn-black">Buy now from Pothi</a>
+                            <button onclick="openModal('asuraInfo')" class="text-xs font-bold underline hover:text-gold transition">See More Details</button>
+                        </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- Floating Trigger -->
-    <button onclick="openModal('ebookModal')" class="floating-cta shadow-xl hover:scale-105 transition-all">
+    <!-- Floating Button -->
+    <button onclick="openModal('ebookModal')" class="floating-claim">
         <i class="fas fa-gift"></i> CLAIM FREE E-BOOK
     </button>
 
-    <!-- Modals -->
-    <div id="ebookModal" class="modal">
-        <div class="bg-white p-8 md:p-12 max-w-md w-full relative">
-            <button onclick="closeModal('ebookModal')" class="absolute top-4 right-4 text-gray-400 hover:text-dark"><i class="fas fa-times"></i></button>
-            <h3 class="heading text-2xl mb-6 text-center">Free E-Book Claim</h3>
-            <form id="freeEbookForm" class="space-y-4">
-                <input type="text" id="eb_name" placeholder="Full Name" required class="w-full p-4 border border-gray-200 text-xs focus:ring-1 focus:ring-gold outline-none">
-                <input type="tel" id="eb_phone" placeholder="Phone Number" required class="w-full p-4 border border-gray-200 text-xs focus:ring-1 focus:ring-gold outline-none">
-                <input type="text" id="eb_address" placeholder="Address" required class="w-full p-4 border border-gray-200 text-xs focus:ring-1 focus:ring-gold outline-none">
-                <select id="eb_book" required class="w-full p-4 border border-gray-200 text-xs focus:ring-1 focus:ring-gold outline-none">
-                    <option value="" disabled selected>Select Book Name</option>
-                    <option value="MAYA THE INFINITE ILLUSION">MAYA THE INFINITE ILLUSION</option>
-                    <option value="THE LAST AGE OF ASURAS">THE LAST AGE OF ASURAS</option>
-                </select>
-                <button type="submit" class="w-full bg-dark text-white py-4 text-xs font-bold uppercase tracking-widest">Send Request via WhatsApp</button>
-            </form>
-        </div>
-    </div>
-
-    <div id="directBuy" class="modal">
-        <div class="bg-white p-8 md:p-12 max-w-2xl w-full relative overflow-y-auto max-h-[90vh]">
-            <button onclick="closeModal('directBuy')" class="absolute top-4 right-4 text-gray-400 hover:text-dark"><i class="fas fa-times"></i></button>
-            <h3 class="heading text-2xl mb-2 text-center">Direct Purchase</h3>
-            <p class="text-center text-xs text-gray-400 mb-8 uppercase tracking-widest">Order directly from the author</p>
-            <form id="directBuyForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <input type="text" id="db_name" placeholder="Name" required class="p-4 border text-xs">
-                <input type="tel" id="db_phone" placeholder="Phone Number" required class="p-4 border text-xs">
-                <input type="email" id="db_email" placeholder="Email ID" required class="p-4 border text-xs md:col-span-2">
-                <input type="text" id="db_addr" placeholder="Full Shipping Address" required class="p-4 border text-xs md:col-span-2">
-                <input type="text" id="db_land" placeholder="Landmark" class="p-4 border text-xs">
-                <input type="text" id="db_pin" placeholder="Pin Code" required class="p-4 border text-xs">
-                <input type="text" id="db_state" placeholder="State" required class="p-4 border text-xs">
-                <input type="text" id="db_country" placeholder="Country" value="India" required class="p-4 border text-xs">
-                <select id="db_book" required class="p-4 border text-xs md:col-span-2">
-                    <option value="" disabled selected>Select Book</option>
-                    <option value="MAYA THE INFINITE ILLUSION">MAYA THE INFINITE ILLUSION (₹185)</option>
-                    <option value="THE LAST AGE OF ASURAS">THE LAST AGE OF ASURAS</option>
-                </select>
-                <button type="submit" class="md:col-span-2 bg-green-700 text-white py-4 text-xs font-bold uppercase tracking-widest flex items-center justify-center gap-2">
-                    <i class="fab fa-whatsapp"></i> Order on WhatsApp
-                </button>
-            </form>
-        </div>
-    </div>
-
     <!-- Footer -->
-    <footer id="contact" class="bg-dark text-white py-20 px-6">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-12">
-            <div class="md:w-1/3">
-                <h4 class="heading text-2xl mb-4 tracking-widest">SAMYAK</h4>
-                <p class="text-gray-500 text-xs uppercase tracking-widest leading-loose">Student, writer, and social innovator awakening awareness through technology and literature.</p>
+    <footer class="bg-black text-white py-12 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="heading text-base md:text-lg mb-6">SAMYAK CHAKRABORTY</p>
+            <div class="flex flex-wrap justify-center gap-6 md:gap-8 text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-8">
+                <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition">Terms & Conditions</a>
             </div>
-            <div class="flex flex-col gap-4">
-                <span class="text-gold text-[10px] font-bold uppercase tracking-[0.3em]">Direct Contact</span>
-                <button onclick="openWhatsAppContact()" class="text-xl hover:text-gold transition text-left underline underline-offset-8">Message the Author</button>
-                <p class="text-xs text-gray-500">WA: +91 8250137257</p>
-            </div>
-            <div class="text-[10px] font-bold uppercase tracking-widest text-gray-500 flex flex-col gap-4">
-                <div class="flex gap-6">
-                    <a href="javascript:void(0)" onclick="alert('Privacy: Data is shared directly with the author via WhatsApp.')" class="hover:text-white">Privacy Policy</a>
-                    <a href="javascript:void(0)" onclick="alert('Terms: Sales are final via Pothi. Direct sales handled per-order.')" class="hover:text-white">Terms</a>
-                </div>
-                <p>© 2026 Samyak Chakraborty</p>
-            </div>
+            <p class="text-[10px] text-gray-600">© 2026 Samyak Chakraborty. All rights reserved.</p>
         </div>
     </footer>
 
-    <script>
-        const WHATSAPP_NUM = "918250137257";
+    <!-- MODAL: DIRECT PURCHASE -->
+    <div id="signedModal" class="modal-overlay">
+        <div class="modal-container p-6 md:p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="heading text-xl md:text-2xl">Direct Order Form</h2>
+                <button onclick="closeModal('signedModal')" class="text-3xl leading-none">&times;</button>
+            </div>
+            <form id="directForm" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="md:col-span-2">
+                    <label class="label-premium">Full Name</label>
+                    <input type="text" id="d_name" class="input-premium" required>
+                </div>
+                <div>
+                    <label class="label-premium">Phone Number</label>
+                    <input type="tel" id="d_phone" class="input-premium" required>
+                </div>
+                <div>
+                    <label class="label-premium">Email ID</label>
+                    <input type="email" id="d_email" class="input-premium" required>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="label-premium">Address 1</label>
+                    <input type="text" id="d_addr" class="input-premium" required>
+                </div>
+                <div>
+                    <label class="label-premium">Landmark</label>
+                    <input type="text" id="d_land" class="input-premium">
+                </div>
+                <div>
+                    <label class="label-premium">Pincode</label>
+                    <input type="text" id="d_pin" class="input-premium" required>
+                </div>
+                <div>
+                    <label class="label-premium">State</label>
+                    <input type="text" id="d_state" class="input-premium" required>
+                </div>
+                <div>
+                    <label class="label-premium">Country</label>
+                    <input type="text" id="d_country" class="input-premium" required value="India">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="label-premium">Select Book</label>
+                    <select id="d_book" class="input-premium">
+                        <option>MAYA THE INFINITE ILLUSION</option>
+                        <option>THE LAST AGE OF ASURAS</option>
+                        <option>BOTH BOOKS</option>
+                    </select>
+                </div>
+                <button type="submit" class="md:col-span-2 btn-black py-4 mt-4">Submit Order to WhatsApp</button>
+            </form>
+        </div>
+    </div>
 
-        function toggleInfo(id) {
-            const el = document.getElementById(id);
-            el.classList.toggle('hidden');
-        }
+    <!-- MODAL: FREE EBOOK -->
+    <div id="ebookModal" class="modal-overlay">
+        <div class="modal-container p-6 md:p-8 max-w-md">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="heading text-xl md:text-2xl">Claim Free E-Book</h2>
+                <button onclick="closeModal('ebookModal')" class="text-3xl leading-none">&times;</button>
+            </div>
+            <form id="ebookForm" class="space-y-4">
+                <div>
+                    <label class="label-premium">Full Name</label>
+                    <input type="text" id="e_name" class="input-premium" required>
+                </div>
+                <div>
+                    <label class="label-premium">Phone Number</label>
+                    <input type="tel" id="e_phone" class="input-premium" required>
+                </div>
+                <div>
+                    <label class="label-premium">Delivery Address</label>
+                    <input type="text" id="e_addr" class="input-premium" required>
+                </div>
+                <div>
+                    <label class="label-premium">Book Name</label>
+                    <select id="e_book" class="input-premium">
+                        <option>MAYA THE INFINITE ILLUSION</option>
+                        <option>THE LAST AGE OF ASURAS</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full btn-black py-4 mt-4">Send Request via WhatsApp</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- INFO MODALS -->
+    <div id="mayaInfo" class="modal-overlay">
+        <div class="modal-container p-6 md:p-8 max-w-lg">
+            <h3 class="heading text-xl md:text-2xl mb-4">Māyā – The Infinite Illusion</h3>
+            <p class="serif text-base md:text-lg leading-relaxed">Māyā – The Infinite Illusion is a reflective book that explores how illusion and emotional attachment shape human pain, love, fear, and desire. Written in a gentle and friendly tone, it helps readers understand what they are facing, why they feel trapped, and how awareness can lead them toward inner clarity and healing.</p>
+            <button onclick="closeModal('mayaInfo')" class="mt-6 btn-black">Close</button>
+        </div>
+    </div>
+
+    <div id="asuraInfo" class="modal-overlay">
+        <div class="modal-container p-6 md:p-8 max-w-lg">
+            <h3 class="heading text-xl md:text-2xl mb-4">The Last Age of Asuras</h3>
+            <p class="serif text-base md:text-lg leading-relaxed">The Last Age of Asuras is not just mythology—it is a mirror to our times. Blending scriptural wisdom, Purāṇic references, and deep emotional reflection, it uncovers the presence of Kali Purush in our daily lives while reminding us of the eternal promise of Dharma: whenever darkness rises, light will surely return.</p>
+            <button onclick="closeModal('asuraInfo')" class="mt-6 btn-black">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const WHATSAPP_NUMBER = "918250137257";
 
         function openModal(id) {
             document.getElementById(id).style.display = 'flex';
@@ -387,35 +430,39 @@
             document.body.style.overflow = 'auto';
         }
 
-        function openWhatsAppContact() {
-            const msg = encodeURIComponent("Hello Samyak, I am visiting your author website and would like to connect with you.");
-            window.open(`https://wa.me/${WHATSAPP_NUM}?text=${msg}`, '_blank');
-        }
-
-        document.getElementById('freeEbookForm').onsubmit = function(e) {
-            e.preventDefault();
-            const text = `*FREE EBOOK CLAIM*\n\nName: ${document.getElementById('eb_name').value}\nPhone: ${document.getElementById('eb_phone').value}\nAddress: ${document.getElementById('eb_address').value}\nBook: ${document.getElementById('eb_book').value}`;
-            window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(text)}`, '_blank');
-            closeModal('ebookModal');
-        };
-
-        document.getElementById('directBuyForm').onsubmit = function(e) {
+        document.getElementById('directForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const data = {
-                name: document.getElementById('db_name').value,
-                phone: document.getElementById('db_phone').value,
-                book: document.getElementById('db_book').value,
-                addr: document.getElementById('db_addr').value,
-                pin: document.getElementById('db_pin').value,
-                state: document.getElementById('db_state').value
+                name: document.getElementById('d_name').value,
+                phone: document.getElementById('d_phone').value,
+                email: document.getElementById('d_email').value,
+                addr: document.getElementById('d_addr').value,
+                land: document.getElementById('d_land').value,
+                pin: document.getElementById('d_pin').value,
+                state: document.getElementById('d_state').value,
+                country: document.getElementById('d_country').value,
+                book: document.getElementById('d_book').value
             };
-            const text = `*DIRECT ORDER*\n\nBook: ${data.book}\n---\nName: ${data.name}\nPhone: ${data.phone}\nAddress: ${data.addr}\nPin: ${data.pin}\nState: ${data.state}`;
-            window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(text)}`, '_blank');
-            closeModal('directBuy');
-        };
+            
+            const message = `*NEW DIRECT ORDER*\n\n*Book:* ${data.book}\n*Name:* ${data.name}\n*Phone:* ${data.phone}\n*Email:* ${data.email}\n*Address:* ${data.addr}\n*Landmark:* ${data.land}\n*Location:* ${data.state}, ${data.country} - ${data.pin}\n\n*Note:* I am aware that shipping price will be added to the book price.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        });
+
+        document.getElementById('ebookForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById('e_name').value,
+                phone: document.getElementById('e_phone').value,
+                addr: document.getElementById('e_addr').value,
+                book: document.getElementById('e_book').value
+            };
+            
+            const message = `*FREE E-BOOK REQUEST*\n\n*Book:* ${data.book}\n*Name:* ${data.name}\n*Phone:* ${data.phone}\n*Address:* ${data.addr}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        });
 
         window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
+            if (event.target.className === 'modal-overlay') {
                 event.target.style.display = "none";
                 document.body.style.overflow = 'auto';
             }
